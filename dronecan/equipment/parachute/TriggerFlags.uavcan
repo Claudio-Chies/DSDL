@@ -1,0 +1,13 @@
+#
+# Nested type.
+# Parachute trigger sources. Bitmask, all unused bits must be cleared.
+#
+uint8 FLAG_NONE                         = 0     # No trigger source
+uint8 FLAG_MANUAL                       = 1     # Manual trigger connected to the parachute, e.g. button or dedicated RF link
+uint8 FLAG_AUTOMATIC_TRIGGER_SYSTEM     = 2     # Automatic trigger system of the parachute, using its own sensors
+uint8 FLAG_FLIGHT_CONTROLLER            = 4     # Flight controller
+uint8 FLAG_OFFBOARD                     = 8     # Other source on the vehicle or on the ground, e.g. companion computer or GCS
+uint8 FLAG_GEOFENCE                     = 16    # Geofence evaluated by the parachute
+# 32, 64 and 128 are reserved for further trigger sources
+
+uint8 flags

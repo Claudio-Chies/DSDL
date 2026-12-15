@@ -1,0 +1,22 @@
+#
+# Extended system arming status.
+#
+# Broadcast by the flight controller alongside uavcan.equipment.safety.ArmingStatus, periodically and on every change.
+#
+# uavcan.equipment.safety.ArmingStatus tells actuators whether they may operate. A flight controller may therefore
+# report STATUS_DISARMED there while the vehicle is still in the air, e.g. when the flight has been terminated.
+# This message keeps those cases apart. It is meant for nodes that have to keep operating in them, e.g. a parachute.
+# Nodes that drive actuators should keep using uavcan.equipment.safety.ArmingStatus.
+#
+# Any non-zero value means that the vehicle is armed. A value that is not defined here must be treated as STATUS_ARMED.
+#
+# A flight controller that restarts in flight reports STATUS_DISARMED. A node that must not switch off in flight
+# should therefore also confirm with its own sensors that the vehicle is not flying, and should keep its last state
+# when this message is no longer received.
+#
+
+uint8 STATUS_DISARMED   = 0
+uint8 STATUS_ARMED      = 1
+uint8 STATUS_KILLED     = 2    # Armed, actuators are forced off, e.g. by a kill switch
+uint8 STATUS_TERMINATED = 3    # Armed, flight termination is active
+uint8 status

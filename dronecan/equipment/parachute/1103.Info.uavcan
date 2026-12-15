@@ -1,0 +1,23 @@
+#
+# Parachute information that changes rarely.
+# Broadcast by the parachute at a low rate (e.g. 0.1 Hz) and on every change.
+#
+
+#
+# Height above the takeoff point below which the parachute interlocks sources, see Status.interlocked.
+# 0: not provided, or not applicable (e.g. a parachute on a ground vehicle).
+# The value is configured on the parachute, e.g. through its node parameters, and only reported here.
+#
+uint16 interlock_min_altitude   # [m]
+
+#
+# Time after packed_date within which the parachute has to be repacked.
+# 0: not provided.
+#
+uint16 repack_interval          # [day]
+
+#
+# Date on which the parachute was packed (YYYY-MM-DD, ISO 8601) in ASCII characters.
+# Empty: not provided.
+#
+uint8[<=10] packed_date

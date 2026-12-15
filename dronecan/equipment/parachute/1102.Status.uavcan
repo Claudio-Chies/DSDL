@@ -1,0 +1,65 @@
+#
+# Parachute status. Broadcast by the parachute at 1 Hz and on every change.
+#
+# Severity is reported via NodeStatus.health, uptime via NodeStatus.uptime_sec.
+#
+# The four masks below use the same trigger sources. For each source:
+#   - It is armed, i.e. it can deploy the parachute right now, if it is set in enabled and not set in interlocked.
+#   - It deploys as soon as the interlock clears if it is set in enabled, interlocked and pending.
+#   - It deploys as soon as it is enabled if it is set in pending and not set in enabled.
+#
+
+#
+# Sources that are switched on, by configuration or by command.
+# An enabled source deploys the parachute when its trigger condition is met, unless it is interlocked.
+# Does not depend on conditions such as height or the arming state of the vehicle.
+#
+TriggerFlags enabled
+
+#
+# Enabled sources that the parachute holds back right now because a condition for a deployment is not met,
+# e.g. an aircraft is disarmed, on the ground or too low, or a ground vehicle is too slow.
+#
+TriggerFlags interlocked
+
+#
+# Sources whose trigger condition is met right now, but which have not deployed the parachute
+# because they are not enabled or are interlocked.
+# A source stays set for as long as it would deploy the parachute if it could.
+#
+TriggerFlags pending
+
+#
+# Source that deployed the parachute. Set when a trigger is accepted and latched until the parachute is reset.
+# A parachute that deploys on its own account first requests dronecan.equipment.safety.TerminateFlight
+# from the flight controller, so that the propulsion is stopped before the parachute is ejected.
+# FLAG_NONE: not deployed. Otherwise exactly one flag should be set
+#
+TriggerFlags deployed
+
+#
+# Errors. Bitmask, all unused bits must be cleared. 0: no error.
+#
+# Sensors
+uint16 ERROR_FLAG_SENSOR_BAROMETER             = 1
+uint16 ERROR_FLAG_SENSOR_IMU                   = 2
+uint16 ERROR_FLAG_SENSOR_IMU_CALIBRATION       = 4
+uint16 ERROR_FLAG_SENSOR_GPS                   = 8
+# Links
+uint16 ERROR_FLAG_CONNECTION_RADIO             = 16      # Link of the manual trigger
+uint16 ERROR_FLAG_CONNECTION_FLIGHT_CONTROLLER = 32      # Link to the flight controller
+uint16 ERROR_FLAG_CONNECTION_POD               = 64      # e.g. pod not connected
+# Power
+uint16 ERROR_FLAG_POWER_LOW                    = 128     # Energy storage low
+uint16 ERROR_FLAG_POWER_CHARGING_FAILED        = 256     # Errors related to charging
+uint16 ERROR_FLAG_POWER_EXTERNAL               = 512     # Errors related to external power
+# Device
+uint16 ERROR_FLAG_DEVICE_LOGGING               = 1024
+uint16 ERROR_FLAG_DEVICE_RETIRED               = 2048    # Retired or service due
+uint16 error_flags
+
+#
+# Reserved. Keeps the message at the size of one CAN frame, so that a field can be added later
+# without changing the length of the message. Must be set to zero and ignored on reception.
+#
+void8

@@ -1,0 +1,17 @@
+#
+# Deploy the parachute. The trigger source is derived from the requesting node.
+#
+# The request should be rejected if magic_number does not equal MAGIC_NUMBER.
+#
+
+uint40 MAGIC_NUMBER = 0xD3F10A7C52
+uint40 magic_number
+
+---
+
+uint8 RESULT_ACCEPTED                    = 0
+uint8 RESULT_REJECTED_WRONG_KEY          = 1    # magic_number != MAGIC_NUMBER
+uint8 RESULT_REJECTED_SOURCE_NOT_ENABLED = 2    # Requesting source is not set in Status.enabled
+uint8 RESULT_REJECTED_INTERLOCK          = 3    # Requesting source is set in Status.interlocked
+uint8 RESULT_REJECTED                    = 4
+uint8 result
