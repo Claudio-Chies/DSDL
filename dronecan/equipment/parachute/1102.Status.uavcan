@@ -32,7 +32,8 @@ TriggerFlags pending
 #
 # Source that deployed the parachute. Set when a trigger is accepted and latched until the parachute is reset.
 # A parachute that deploys on its own account first requests dronecan.equipment.safety.TerminateFlight
-# from the flight controller, so that the propulsion is stopped before the parachute is ejected.
+# A system which requires propulsion to be stopped for safe deployment should first request dronecan.equipment.safety.TerminateFlight
+# from the relevant components, so that the propulsion is stopped before the parachute is ejected.
 # FLAG_NONE: not deployed. Otherwise exactly one flag should be set
 #
 TriggerFlags deployed
@@ -47,8 +48,8 @@ uint16 ERROR_FLAG_SENSOR_IMU_CALIBRATION       = 4
 uint16 ERROR_FLAG_SENSOR_GPS                   = 8
 # Links
 uint16 ERROR_FLAG_CONNECTION_RADIO             = 16      # Link of the manual trigger
-uint16 ERROR_FLAG_CONNECTION_FLIGHT_CONTROLLER = 32      # Link to the flight controller
-uint16 ERROR_FLAG_CONNECTION_POD               = 64      # e.g. pod not connected
+uint16 ERROR_FLAG_CONNECTION_FLIGHT_CONTROLLER = 32      # Link to the flight controller, e.g. the watchdog expired, see Watchdog
+uint16 ERROR_FLAG_CONNECTION_RELEASE_MECHANISM = 64      # Link to Parachute Pod, or release mechanism
 # Power
 uint16 ERROR_FLAG_POWER_LOW                    = 128     # Energy storage low
 uint16 ERROR_FLAG_POWER_CHARGING_FAILED        = 256     # Errors related to charging

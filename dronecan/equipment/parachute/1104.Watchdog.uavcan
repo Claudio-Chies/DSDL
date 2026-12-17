@@ -1,0 +1,29 @@
+#
+# Parachute watchdog.
+#
+# Lets the parachute check that the flight controller is alive.
+# Broadcast by the flight controller periodically and whenever the command changes.
+#
+# Starting and stopping:
+#   - The watchdog is stopped after power-up.
+#   - COMMAND_RUN starts the watchdog and restarts its timeout.
+#   - The watchdog stops only after it has received nothing but COMMAND_STOP for a full timeout.
+#
+# Expiry:
+#   - A running watchdog expires if no message is received within the timeout.
+#   - The parachute reports an expired watchdog as Status.ERROR_FLAG_CONNECTION_FLIGHT_CONTROLLER.
+#   - An expired watchdog should not trigger the parachute by itself. It is an input to the automatic
+#     trigger system, which combines it with its own sensors to decide whether to deploy.
+#
+
+uint8 COMMAND_STOP = 0    # Vehicle is at rest, stop the watchdog
+uint8 COMMAND_RUN  = 1    # Vehicle is in operation, keep the watchdog running
+# A value that is not defined here must be treated as COMMAND_RUN.
+uint8 command
+
+#
+# Time without this message after which the watchdog expires. Resolution 0.1 s.
+# The flight controller should broadcast this message at least three times within the timeout.
+# 0 is not valid, a message with a timeout of 0 must be ignored.
+#
+uint8 timeout    # [0.1 s]
