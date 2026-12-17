@@ -31,7 +31,6 @@ TriggerFlags pending
 
 #
 # Source that deployed the parachute. Set when a trigger is accepted and latched until the parachute is reset.
-# A parachute that deploys on its own account first requests dronecan.equipment.safety.TerminateFlight
 # A system which requires propulsion to be stopped for safe deployment should first request dronecan.equipment.safety.TerminateFlight
 # from the relevant components, so that the propulsion is stopped before the parachute is ejected.
 # FLAG_NONE: not deployed. Otherwise exactly one flag should be set
